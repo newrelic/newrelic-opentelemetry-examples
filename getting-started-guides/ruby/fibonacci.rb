@@ -5,7 +5,7 @@ module Fibonacci
   MAX = 90
 
   class RangeError < StandardError
-    MESSAGE = JSON.generate(message: 'n must be 1 <= n <= 90.')
+    MESSAGE = 'n must be 1 <= n <= 90.'
 
     def initialize(msg = MESSAGE)
       super(msg)
@@ -13,22 +13,53 @@ module Fibonacci
   end
 
   def self.calculate(n)
-    APP_TRACER.in_span('fibonacci', kind: :internal) do
-      raise RangeError, RangeError::MESSAGE unless n.between?(MIN, MAX)
+    valid = n.between?(MIN, MAX)
+    result = nil
 
-      first_num, second_num = [0, 1]
+    APP_TRACER.in_span('fibonacci', kind: :internal) do |span|
+      INVOCATIONS_COUNTER.add(1, attributes: { 'fibonacci.valid.n' => valid })
 
-      (n - 1).times do
-        first_num, second_num = second_num, first_num + second_num
+      if valid
+        result = compute(n)
+
+        span.add_attributes({
+          'fibonacci.n' => n,
+          'fibonacci.result' => result,
+        })
+
+        APP_LOGGER.on_emit(
+          body: "Compute fibonacci(#{n}) = #{result}",
+          severity_text: 'INFO',
+          severity_number: OpenTelemetry::Logs::SeverityNumber::SEVERITY_NUMBER_INFO
+        )
+      else
+        # Record the error on the span explicitly and raise after it ends:
+        # an exception escaping in_span would overwrite this status description.
+        error = RangeError.new
+        span.record_exception(error)
+        span.status = OpenTelemetry::Trace::Status.error(error.message)
+
+        APP_LOGGER.on_emit(
+          body: "Failed to compute fibonacci(#{n})",
+          severity_text: 'ERROR',
+          severity_number: OpenTelemetry::Logs::SeverityNumber::SEVERITY_NUMBER_ERROR
+        )
       end
-
-      current_span = OpenTelemetry::Trace.current_span
-      current_span.add_attributes({
-        'fibonacci.n' => n,
-        'fibonacci.result' => first_num,
-      })
-
-      first_num
     end
+
+    raise RangeError unless valid
+
+    result
   end
+
+  def self.compute(n)
+    first_num, second_num = [0, 1]
+
+    n.times do
+      first_num, second_num = second_num, first_num + second_num
+    end
+
+    first_num
+  end
+  private_class_method :compute
 end

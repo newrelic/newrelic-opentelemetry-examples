@@ -24,6 +24,6 @@ class App < Sinatra::Base
   error Fibonacci::RangeError do
     status 400
     OpenTelemetry::Trace.current_span.record_exception(env['sinatra.error'])
-    env['sinatra.error'].message
+    JSON.generate({ message: env['sinatra.error'].message })
   end
 end

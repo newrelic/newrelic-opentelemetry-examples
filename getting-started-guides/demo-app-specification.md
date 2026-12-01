@@ -63,5 +63,4 @@ WHERE service.name LIKE 'getting%' AND metricName NOT LIKE 'apm%' FACET service.
 
 This outputs a table of each service name, and columns containing the number of log records, metric data points, and spans. Each language should have a row, and the point counts should all be non-zero except:
 
-- `getting-started-ruby` doesn't have support for metrics or logs
 - `getting-started-javascript` doesn't have support for logs
