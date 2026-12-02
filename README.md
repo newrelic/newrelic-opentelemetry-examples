@@ -7,9 +7,9 @@ Relic. The examples aim to demonstrate the most common configurations we expect
 users to encounter, but isn't an exhaustive set of the ways you can use
 OpenTelemetry with New Relic.
 
-See [OpenTelemetry APM monitoring](#opentelemetry-apm-monitoring), [OpenTelemetry infrastructure monitoring](#opentelemetry-infrastructure-monitoring)
-and [OpenTelemetry other examples](#opentelemetry-other-examples) for an index
-of available examples.
+See [OpenTelemetry APM monitoring](#opentelemetry-apm-monitoring), [OpenTelemetry infrastructure monitoring](#opentelemetry-infrastructure-monitoring),
+[Reference Architectures](#reference-architectures) and [OpenTelemetry other examples](#opentelemetry-other-examples)
+for an index of available examples.
 
 ## OpenTelemetry APM monitoring
 
@@ -35,7 +35,6 @@ OpenTelemetry and New Relic.
 
 * [Monitor Confluent Cloud Kafka with Collector](./other-examples/collector/confluentcloud)
 * [Monitor Docker with Collector](./other-examples/collector/docker)
-* [Monitor HCP Consul with Collector](./other-examples/collector/hcp-consul)
 * [Monitor HiveMQ with Collector](./other-examples/collector/hivemq)
 * [Monitor Hosts with Collector](./other-examples/collector/host-monitoring)
 * [Monitor IBM MQ with Collector](./infrastructure-monitoring/ibm-mq)
@@ -44,6 +43,13 @@ OpenTelemetry and New Relic.
 * [Monitor Singlestore with Collector](./other-examples/collector/singlestore)
 * [Monitor Squid cache manager with Collector](./other-examples/collector/squid)
 * [Monitor StatsD with Collector](./other-examples/collector/statsd)
+
+## Reference Architectures
+
+The [Reference Architectures](./reference-architectures) directory contains examples that back New Relic
+Reference Architectures, soon to be made public under [docs.newrelic.com](https://docs.newrelic.com/).
+
+* [OpenTelemetry Operator: Auto-instrumentation + Collector Gateway](./reference-architectures/operator)
 
 ## OpenTelemetry other examples
 
