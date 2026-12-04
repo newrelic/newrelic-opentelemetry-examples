@@ -22,6 +22,7 @@ It demonstrates how to configure OpenTelemetry Ruby to send data to New Relic.
     export OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT=4095
     export OTEL_EXPORTER_OTLP_COMPRESSION=gzip
     export OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
+    export OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE=DELTA
     ```
 
     * If your account is based in the EU, set the endpoint to: [https://otlp.eu01.nr-data.net](https://otlp.eu01.nr-data.net)
