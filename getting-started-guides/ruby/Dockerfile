@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM ruby:3.4.5 as base
+FROM ruby:3.4 as base
 
 WORKDIR /usr/src/app
 

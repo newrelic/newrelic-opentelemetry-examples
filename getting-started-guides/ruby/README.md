@@ -5,7 +5,7 @@ It demonstrates how to configure OpenTelemetry Ruby to send data to New Relic.
 
 ## Requirements
 
-* [Ruby 3.4.5](https://www.ruby-lang.org/en)
+* [Ruby 3.4](https://www.ruby-lang.org/en)
 * [A New Relic account](https://one.newrelic.com/)
 * [A New Relic license key](https://docs.newrelic.com/docs/apis/intro-apis/new-relic-api-keys/#license-key)
 
