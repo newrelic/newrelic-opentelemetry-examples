@@ -3,6 +3,7 @@
 require 'simplecov'
 SimpleCov.start do
   enable_coverage :branch
+  minimum_coverage line: 90, branch: 90
   add_filter '/test/'
 end
 

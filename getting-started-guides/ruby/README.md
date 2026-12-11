@@ -68,7 +68,8 @@ needed.
     ```
 
     A [SimpleCov](https://github.com/simplecov-ruby/simplecov) coverage report
-    is written to `coverage/index.html`.
+    is written to `coverage/index.html`. The run fails if line or branch
+    coverage drops below 90%, as configured in `test/test_helper.rb`.
 
 3. To run a single test file:
 
@@ -87,4 +88,5 @@ bundle exec rubocop
 
 Add `-a` to automatically fix safe offenses.
 
-The tests and RuboCop also run on every pull request in GitHub Actions.
+The tests and RuboCop also run on every pull request in GitHub Actions
+(`.github/workflows/ruby.yml`).
