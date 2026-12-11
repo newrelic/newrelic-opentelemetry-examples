@@ -2,15 +2,23 @@
 
 source 'https://rubygems.org'
 
-ruby '3.4.5'
+ruby '~> 3.4.0'
 
-gem 'sinatra', '~> 4.2.1'
 gem 'puma', '~> 8.1.2'
+gem 'sinatra', '~> 4.2.1'
 
-gem 'opentelemetry-sdk', '~> 1.13.1'
-gem 'opentelemetry-metrics-sdk', '~> 0.22.1'
-gem 'opentelemetry-logs-sdk', '~> 0.8.1'
 gem 'opentelemetry-exporter-otlp', '~> 0.37.1'
-gem 'opentelemetry-exporter-otlp-metrics', '~> 0.15.1'
 gem 'opentelemetry-exporter-otlp-logs', '~> 0.7.1'
+gem 'opentelemetry-exporter-otlp-metrics', '~> 0.15.1'
 gem 'opentelemetry-instrumentation-all', '~> 0.102.0'
+gem 'opentelemetry-logs-sdk', '~> 0.8.1'
+gem 'opentelemetry-metrics-sdk', '~> 0.22.1'
+gem 'opentelemetry-sdk', '~> 1.13.1'
+
+group :development, :test do
+  gem 'minitest', '~> 5.25'
+  gem 'rack-test', '~> 2.2'
+  gem 'rake', '~> 13.3'
+  gem 'rubocop', '~> 1.81', require: false
+  gem 'simplecov', '~> 0.22', require: false
+end

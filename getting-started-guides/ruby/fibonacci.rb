@@ -8,7 +8,7 @@ module Fibonacci
     MESSAGE = 'n must be 1 <= n <= 90.'
 
     def initialize(msg = MESSAGE)
-      super(msg)
+      super
     end
   end
 
@@ -23,9 +23,9 @@ module Fibonacci
         result = compute(n)
 
         span.add_attributes({
-          'fibonacci.n' => n,
-          'fibonacci.result' => result,
-        })
+                              'fibonacci.n' => n,
+                              'fibonacci.result' => result
+                            })
 
         APP_LOGGER.on_emit(
           body: "Compute fibonacci(#{n}) = #{result}",
@@ -53,7 +53,8 @@ module Fibonacci
   end
 
   def self.compute(n)
-    first_num, second_num = [0, 1]
+    first_num = 0
+    second_num = 1
 
     n.times do
       first_num, second_num = second_num, first_num + second_num
