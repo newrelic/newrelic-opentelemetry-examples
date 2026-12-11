@@ -23,3 +23,21 @@ jobs:
       - name: Build getting-started-guides/java with Gradle
         working-directory: getting-started-guides/java
         run: ./gradlew build
+
+  test-ruby:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: getting-started-guides/ruby
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 3.4.5
+          bundler-cache: true
+          working-directory: getting-started-guides/ruby
+      - name: Lint with RuboCop
+        run: bundle exec rubocop
+      - name: Run tests
+        run: bundle exec rake test

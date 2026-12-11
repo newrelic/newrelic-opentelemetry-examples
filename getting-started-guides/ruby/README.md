@@ -44,3 +44,47 @@ It demonstrates how to configure OpenTelemetry Ruby to send data to New Relic.
 4. Experiment with providing different values for `n` in the query string.
    Valid values are between 1 and 90. Values outside this range cause an error
    which will show up in New Relic.
+
+## Running the tests
+
+The tests use [Minitest](https://github.com/minitest/minitest) and
+[Rack::Test](https://github.com/rack/rack-test), and verify the behavior
+described in the
+[demo app specification](../demo-app-specification.md): the `/fibonacci`
+responses, and the spans, metrics, and logs the app emits. Telemetry is
+captured with in-memory exporters, so no New Relic account or license key is
+needed.
+
+1. Install dependencies, including the development and test gems:
+
+    ```shell
+    bundle install
+    ```
+
+2. Run the tests:
+
+    ```shell
+    bundle exec rake test
+    ```
+
+    A [SimpleCov](https://github.com/simplecov-ruby/simplecov) coverage report
+    is written to `coverage/index.html`.
+
+3. To run a single test file:
+
+    ```shell
+    bundle exec ruby -Itest test/app_test.rb
+    ```
+
+## Linting
+
+Lint the code with [RuboCop](https://rubocop.org/), configured in
+`.rubocop.yml`:
+
+```shell
+bundle exec rubocop
+```
+
+Add `-a` to automatically fix safe offenses.
+
+The tests and RuboCop also run on every pull request in GitHub Actions.
