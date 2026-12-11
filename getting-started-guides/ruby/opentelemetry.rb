@@ -13,6 +13,7 @@ OpenTelemetry::SDK.configure do |c|
   c.use 'OpenTelemetry::Instrumentation::Sinatra'
   c.use 'OpenTelemetry::Instrumentation::Rack'
   c.use 'OpenTelemetry::Instrumentation::Net::HTTP'
+  c.use 'OpenTelemetry::Instrumentation::Logger'
 end
 
 APP_TRACER = OpenTelemetry.tracer_provider.tracer('AppTracer')
