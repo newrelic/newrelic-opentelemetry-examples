@@ -7,7 +7,7 @@ Relic. The examples aim to demonstrate the most common configurations we expect
 users to encounter, but isn't an exhaustive set of the ways you can use
 OpenTelemetry with New Relic.
 
-See [OpenTelemetry APM monitoring](#opentelemetry-apm-monitoring), [OpenTelemetry infrastructure monitoring](#opentelemetry-infrastructure-monitoring),
+See [OpenTelemetry APM monitoring](#opentelemetry-apm-monitoring), [OpenTelemetry browser monitoring](#opentelemetry-browser-monitoring), [OpenTelemetry infrastructure monitoring](#opentelemetry-infrastructure-monitoring),
 [Reference Architectures](#reference-architectures) and [OpenTelemetry other examples](#opentelemetry-other-examples)
 for an index of available examples.
 
@@ -26,6 +26,17 @@ application, and configure OpenTelemetry to export data to New Relic.
 * [Ruby](./getting-started-guides/ruby)
 
 See [OpenTelemetry APM monitoring](https://docs.newrelic.com/docs/opentelemetry/get-started/apm-monitoring/opentelemetry-apm-intro/)
+for more information.
+
+## OpenTelemetry browser monitoring
+
+This example demonstrates how to send OpenTelemetry data from a web application
+to New Relic through a Collector gateway, without exposing your license key in
+the browser.
+
+* [Browser monitoring with a Collector gateway](./browser-monitoring/collector-gateway)
+
+See [OpenTelemetry browser monitoring](https://docs.newrelic.com/docs/opentelemetry/get-started/browser-monitoring/opentelemetry-browser-intro/)
 for more information.
 
 ## OpenTelemetry infrastructure monitoring
