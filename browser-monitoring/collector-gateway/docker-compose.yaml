@@ -1,0 +1,30 @@
+services:
+  # The example web app, served at http://localhost:8080.
+  app:
+    build:
+      context: ./app
+      args:
+        VITE_OTLP_GATEWAY_URL: http://localhost:4318
+    ports:
+      - "8080:80"
+
+  # The public gateway that browsers send telemetry to.
+  gateway:
+    image: nginx:1.29-alpine
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "4318:4318"
+    depends_on:
+      - otel-collector
+
+  # The Collector adds your license key and exports to New Relic. It isn't
+  # published to the host; only the gateway can reach it.
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.165.0
+    volumes:
+      - ./otel-config.yaml:/otel-config.yaml:ro
+    command: ["--config=/otel-config.yaml"]
+    environment:
+      NEW_RELIC_API_KEY: "${NEW_RELIC_API_KEY}"
+      NEW_RELIC_OTLP_ENDPOINT: "${NEW_RELIC_OTLP_ENDPOINT:-https://otlp.nr-data.net}"

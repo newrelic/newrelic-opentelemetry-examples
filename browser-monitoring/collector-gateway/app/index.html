@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OpenTelemetry browser example</title>
+    <!-- Load OpenTelemetry first so it can observe the whole page load. -->
+    <script type="module" src="/src/otel.js"></script>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <h1>OpenTelemetry browser example</h1>
+    <p>
+      This page sends OpenTelemetry traces and logs to a Collector gateway,
+      which forwards them to New Relic. The page itself never holds a New Relic
+      key.
+    </p>
+    <button id="fetch-button" type="button">Send fetch request</button>
+    <button id="error-button" type="button">Throw error</button>
+    <button id="log-button" type="button">Write console warning</button>
+    <pre id="output"></pre>
+  </body>
+</html>

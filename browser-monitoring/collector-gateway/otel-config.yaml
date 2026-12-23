@@ -1,0 +1,58 @@
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+        # Allow browsers on the web app's origin to send data cross-origin.
+        cors:
+          allowed_origins:
+            - http://localhost:8080
+          max_age: 7200
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_percentage: 75
+    spike_limit_percentage: 15
+  # The gateway is public, so drop anything that doesn't claim to be the
+  # example web app.
+  filter/browser-only:
+    error_mode: ignore
+    traces:
+      span:
+        - 'resource.attributes["service.name"] != "browser-example"'
+    logs:
+      log_record:
+        - 'resource.attributes["service.name"] != "browser-example"'
+  # Truncate attributes to New Relic's attribute value length limit.
+  transform/truncate:
+    trace_statements:
+      - context: span
+        statements:
+          - truncate_all(span.attributes, 4095)
+          - truncate_all(resource.attributes, 4095)
+    log_statements:
+      - context: log
+        statements:
+          - truncate_all(log.attributes, 4095)
+          - truncate_all(resource.attributes, 4095)
+  batch:
+
+exporters:
+  otlp_http/newrelic:
+    endpoint: ${env:NEW_RELIC_OTLP_ENDPOINT}
+    headers:
+      api-key: ${env:NEW_RELIC_API_KEY}
+  debug:
+    verbosity: basic
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, filter/browser-only, transform/truncate, batch]
+      exporters: [otlp_http/newrelic, debug]
+    logs:
+      receivers: [otlp]
+      processors: [memory_limiter, filter/browser-only, transform/truncate, batch]
+      exporters: [otlp_http/newrelic, debug]
